@@ -107,3 +107,21 @@ body {
     text-align: left;
   }
 }
+
+/* Cookie preferences form */
+.cookie-prefs fieldset {
+  border: none;
+  padding: 0;
+  margin: 0 0 1rem;
+}
+
+.cookie-prefs label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-right: 1.5rem;
+}
+
+.cookie-prefs__status {
+  margin-top: 0.75rem;
+}

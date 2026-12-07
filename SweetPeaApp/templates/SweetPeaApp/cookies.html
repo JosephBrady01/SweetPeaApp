@@ -1,7 +1,10 @@
 {% load static %}
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+  <!-- Cookie consent and GA loading, shared with the cookies page -->
+  <script src="{% static 'SweetPeaApp/js/consent.js' %}"></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="{% static 'SweetPeaApp/css/cookies.css' %}">
@@ -97,8 +100,22 @@
     </p>
     <p>
       You can change your preference at any time by clearing your browser cookies
-      or by using our cookie settings link (if available in the footer).
+      or by changing it below. Please note that rejecting analytics cookies may limit some functionality of the website.
     </p>
+
+    <section id="cookie-preferences" class="cookie-prefs">
+      <h2>Your cookie preferences</h2>
+      <form id="cookie-prefs-form">
+        <fieldset>
+          <legend>Allow analytics cookies (Google Analytics)?</legend>
+          <label><input type="radio" name="analytics" value="accepted"> Yes</label>
+          <label><input type="radio" name="analytics" value="rejected"> No</label>
+        </fieldset>
+        <button type="submit" class="cookie-btn">Update preferences</button>
+        <!-- Confirmation message, announced to screen readers -->
+        <p id="cookie-prefs-status" class="cookie-prefs__status" role="status"></p>
+      </form>
+    </section>
 
     <h2>How Long Cookies Are Stored</h2>
     <p>

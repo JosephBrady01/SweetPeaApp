@@ -3,65 +3,8 @@
 <html lang="en">
 
 <head>
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-3TVNTPGJME"></script>
-  <script>
-    (function () {
-      const CONSENT_KEY = "cookie_consent"; // "accepted" | "rejected"
-
-      function hasConsent() {
-        return localStorage.getItem(CONSENT_KEY) === "accepted";
-      }
-
-      function setConsent(value) {
-        localStorage.setItem(CONSENT_KEY, value);
-      }
-
-      function loadGA() {
-        if (window.__gaLoaded) return;
-        window.__gaLoaded = true;
-
-        const s1 = document.createElement("script");
-        s1.async = true;
-        s1.src = "https://www.googletagmanager.com/gtag/js?id=G-3TVNTPGJME";
-        document.head.appendChild(s1);
-
-        const s2 = document.createElement("script");
-        s2.innerHTML = `
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-3TVNTPGJME');
-    `;
-        document.head.appendChild(s2);
-      }
-
-      document.addEventListener("DOMContentLoaded", function () {
-        const banner = document.getElementById("cookie-banner");
-        const acceptBtn = document.getElementById("cookie-accept");
-        const rejectBtn = document.getElementById("cookie-reject");
-
-        const existing = localStorage.getItem(CONSENT_KEY);
-
-        if (!existing) {
-          banner.style.display = "block";
-        } else if (existing === "accepted") {
-          loadGA();
-        }
-
-        acceptBtn.addEventListener("click", function () {
-          setConsent("accepted");
-          banner.style.display = "none";
-          loadGA();
-        });
-
-        rejectBtn.addEventListener("click", function () {
-          setConsent("rejected");
-          banner.style.display = "none";
-        });
-      });
-    })();
-  </script>
-
+  <!-- Cookie consent and GA loading, shared with the cookies page -->
+  <script src="{% static 'SweetPeaApp/js/consent.js' %}"></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="{% static 'SweetPeaApp/css/index.css' %}">
